@@ -1126,6 +1126,28 @@ body[data-app-theme="ember"] .modal-root,body[data-app-theme="ember"] .toasts{--
 .cal-more{font-weight:800}
 .cal-cell.today .cal-ev{background:color-mix(in srgb,var(--ev-color) 30%,var(--surface))}
 
+/* ---------- Calendar side panel: match day-modal readability ---------- */
+.agenda-item{padding:13px 10px;border-top:1px solid var(--line);border-radius:14px;margin:0 -10px}
+.agenda-item:first-child{border-top:none;padding-top:6px}
+.agenda-item:hover{background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+.agenda-item:hover .ag-b b{color:var(--accent)}
+.agenda-date{width:46px;background:color-mix(in srgb,var(--accent) 10%,var(--surface-2));border-radius:12px;padding:8px 0 6px;box-shadow:0 1px 2px rgba(20,30,24,.04)}
+.agenda-date b{display:block;font-family:var(--serif);font-weight:600;font-size:21px;line-height:1;color:var(--ink)}
+.agenda-date small{display:block;font-size:9px;font-weight:800;color:var(--accent);letter-spacing:.06em}
+.ag-b b{font-size:13.6px;font-weight:750;color:var(--ink)}
+.ag-b span{font-size:11.6px;color:var(--ink-2);font-weight:600}
+
+/* Day modal rows: bigger, brighter cards like the agenda */
+.day-ev-row{padding:13px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--ev-color) 35%,var(--line));background:color-mix(in srgb,var(--ev-color) 8%,var(--surface));box-shadow:0 1px 3px rgba(20,30,24,.05)}
+.day-ev-row b{font-size:14.5px;font-weight:750;color:var(--ink)}
+.day-ev-row small{font-size:12px;font-weight:600;color:var(--ink-2)}
+.day-ev-row:hover{border-color:var(--ev-color);background:color-mix(in srgb,var(--ev-color) 14%,var(--surface))}
+.day-ev-row .de-dot{width:10px;height:10px}
+
+/* Legend chips readable */
+.legend-item{font-size:11.5px;font-weight:700;color:var(--ink)}
+.legend-item .cal-dot{box-shadow:0 0 0 2px color-mix(in srgb,var(--surface-2) 60%,transparent)}
+
 /* ---------- Google sync UI (restored) ---------- */
 .g-mark{width:18px;height:18px;flex:none;display:block}
 .side-google{display:flex;align-items:center;gap:9px;width:100%;padding:8px 10px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 52%,transparent);margin-bottom:6px;text-align:left;transition:background .2s,border-color .2s,transform .2s}
