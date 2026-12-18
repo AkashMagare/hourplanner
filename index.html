@@ -1127,11 +1127,11 @@ body[data-app-theme="ember"] .modal-root,body[data-app-theme="ember"] .toasts{--
 .cal-cell.today .cal-ev{background:color-mix(in srgb,var(--ev-color) 30%,var(--surface))}
 
 /* ---------- Calendar side panel: match day-modal readability ---------- */
-.agenda-item{padding:13px 10px;border-top:1px solid var(--line);border-radius:14px;margin:0 -10px}
-.agenda-item:first-child{border-top:none;padding-top:6px}
-.agenda-item:hover{background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+.cal-side .agenda-item{padding:13px 10px;border-top:1px solid var(--line);border-radius:14px;margin:0 -10px;background:color-mix(in srgb,var(--surface-2) 45%,var(--surface));border:1px solid var(--line);margin-bottom:8px}
+.cal-side .agenda-item:first-child{border-top:1px solid var(--line);padding-top:13px}
+.cal-side .agenda-item:hover{background:color-mix(in srgb,var(--accent) 10%,var(--surface));border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
 .agenda-item:hover .ag-b b{color:var(--accent)}
-.agenda-date{width:46px;background:color-mix(in srgb,var(--accent) 10%,var(--surface-2));border-radius:12px;padding:8px 0 6px;box-shadow:0 1px 2px rgba(20,30,24,.04)}
+.agenda-date{width:46px;background:color-mix(in srgb,var(--accent) 12%,var(--surface-2));border-radius:12px;padding:8px 0 6px;box-shadow:0 1px 2px rgba(20,30,24,.05)}
 .agenda-date b{display:block;font-family:var(--serif);font-weight:600;font-size:21px;line-height:1;color:var(--ink)}
 .agenda-date small{display:block;font-size:9px;font-weight:800;color:var(--accent);letter-spacing:.06em}
 .ag-b b{font-size:13.6px;font-weight:750;color:var(--ink)}
