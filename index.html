@@ -393,7 +393,7 @@ body[data-app-theme="ember"] .modal-root,body[data-app-theme="ember"] .toasts{--
 .cal-cell:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:var(--surface)}
 .cal-cell.out{opacity:.38}
 .cal-cell.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:color-mix(in srgb,var(--accent) 5%,var(--surface))}
-.cal-date{font-size:13px;font-weight:800;color:var(--ink);width:23px;height:23px;display:grid;place-items:center;border-radius:50%;flex:none}
+.cal-date{font-size:13.5px;font-weight:800;color:#101a15;width:23px;height:23px;display:grid;place-items:center;border-radius:50%;flex:none}
 .cal-cell.today .cal-date{background:var(--accent);color:var(--accent-ink)}
 .cal-ev{display:flex;align-items:center;gap:4px;font-size:10.3px;font-weight:600;line-height:1.25;padding:3px 5px;border-radius:6px;background:color-mix(in srgb,var(--ev-color) 15%,var(--surface));color:var(--ink);white-space:nowrap;overflow:hidden;max-width:100%;min-width:0}
 .cal-ev i{width:5px;height:5px;border-radius:50%;background:var(--ev-color);flex:none}
@@ -1082,9 +1082,9 @@ body[data-app-theme="ember"] .modal-root,body[data-app-theme="ember"] .toasts{--
 .cal-cell:hover{transform:translateY(-1px);box-shadow:0 8px 16px -12px rgba(20,30,24,.35)}
 .cal-cell.today{background:color-mix(in srgb,var(--accent) 12%,var(--surface));box-shadow:inset 0 0 0 1.5px var(--accent),0 8px 18px -14px color-mix(in srgb,var(--accent) 60%,transparent)}
 .cal-cell.out{opacity:.62}
-.cal-date{font-size:13px;width:25px;height:25px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
-.cal-cell:not(.out) .cal-date{color:var(--ink)}
-.cal-cell.out .cal-date{color:var(--ink-2);opacity:.55}
+.cal-date{font-size:13.5px;width:25px;height:25px;font-weight:800;letter-spacing:-.01em;color:#101a15}
+.cal-cell:not(.out) .cal-date{color:#101a15}
+.cal-cell.out .cal-date{color:#3c4a42;opacity:.75}
 .cal-cell:hover:not(.out) .cal-date{color:var(--accent)}
 .cal-cell.today .cal-date{background:var(--accent);color:var(--accent-ink)}
 .cal-ev{font-size:11.2px;padding:4px 6px;border-radius:7px;background:color-mix(in srgb,var(--ev-color) 26%,var(--surface));border-left:2.5px solid var(--ev-color);gap:5px;font-weight:750;color:var(--ink);letter-spacing:.002em}
@@ -1126,13 +1126,18 @@ body[data-app-theme="ember"] .modal-root,body[data-app-theme="ember"] .toasts{--
 .cal-more{font-weight:800}
 .cal-cell.today .cal-ev{background:color-mix(in srgb,var(--ev-color) 30%,var(--surface))}
 
+/* ---------- Calendar: darker, crisper text ---------- */
+.cal-ev span{font-weight:800;color:var(--ink)}
+.cal-more{font-weight:800}
+.cal-cell.today .cal-ev{background:color-mix(in srgb,var(--ev-color) 30%,var(--surface))}
+
 /* ---------- Calendar side panel: match day-modal readability ---------- */
 .cal-side .agenda-item{padding:13px 10px;border-top:1px solid var(--line);border-radius:14px;margin:0 -10px;background:color-mix(in srgb,var(--surface-2) 45%,var(--surface));border:1px solid var(--line);margin-bottom:8px}
 .cal-side .agenda-item:first-child{border-top:1px solid var(--line);padding-top:13px}
 .cal-side .agenda-item:hover{background:color-mix(in srgb,var(--accent) 10%,var(--surface));border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
 .agenda-item:hover .ag-b b{color:var(--accent)}
 .agenda-date{width:46px;background:color-mix(in srgb,var(--accent) 12%,var(--surface-2));border-radius:12px;padding:8px 0 6px;box-shadow:0 1px 2px rgba(20,30,24,.05)}
-.agenda-date b{display:block;font-family:var(--serif);font-weight:600;font-size:21px;line-height:1;color:var(--ink)}
+.agenda-date b{display:block;font-family:var(--serif);font-weight:800;font-size:22px;line-height:1;color:#101a15}
 .agenda-date small{display:block;font-size:9px;font-weight:800;color:var(--accent);letter-spacing:.06em}
 .ag-b b{font-size:13.6px;font-weight:750;color:var(--ink)}
 .ag-b span{font-size:11.6px;color:var(--ink-2);font-weight:600}
