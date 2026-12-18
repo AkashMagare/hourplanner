@@ -388,7 +388,7 @@ body[data-app-theme="ember"] .modal-root,body[data-app-theme="ember"] .toasts{--
 .cal-month{font-family:var(--serif);font-weight:400;font-size:28px;letter-spacing:-.015em;line-height:1.1}
 .cal-nav{display:flex;align-items:center;gap:5px}
 .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.cal-dow{text-align:center;font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:2px 0 4px}
+.cal-dow{text-align:center;font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);padding:2px 0 4px}
 .cal-cell{min-height:102px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 55%,transparent);padding:6px 6px 5px;display:flex;flex-direction:column;gap:4px;text-align:left;min-width:0;transition:border-color .16s,background .16s;cursor:pointer}
 .cal-cell:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:var(--surface)}
 .cal-cell.out{opacity:.38}
@@ -1077,7 +1077,7 @@ body[data-app-theme="ember"] .modal-root,body[data-app-theme="ember"] .toasts{--
 .cal-month{font-size:30px;display:flex;align-items:baseline;gap:10px}
 .cal-month small{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.01em}
 .cal-grid{gap:7px}
-.cal-dow{font-size:10.5px;padding:6px 0 8px;border-bottom:1px solid var(--line);margin-bottom:2px;color:var(--ink-2)}
+.cal-dow{font-size:10.5px;padding:6px 0 8px;border-bottom:1px solid var(--line);margin-bottom:2px;color:var(--ink);font-weight:800}
 .cal-cell{min-height:112px;padding:8px 8px 6px;border-radius:14px;background:var(--surface);box-shadow:0 1px 2px rgba(20,30,24,.03);transition:border-color .16s,background .16s,box-shadow .16s,transform .16s}
 .cal-cell:hover{transform:translateY(-1px);box-shadow:0 8px 16px -12px rgba(20,30,24,.35)}
 .cal-cell.today{background:color-mix(in srgb,var(--accent) 12%,var(--surface));box-shadow:inset 0 0 0 1.5px var(--accent),0 8px 18px -14px color-mix(in srgb,var(--accent) 60%,transparent)}
@@ -1087,8 +1087,8 @@ body[data-app-theme="ember"] .modal-root,body[data-app-theme="ember"] .toasts{--
 .cal-cell.out .cal-date{color:var(--ink-2);opacity:.55}
 .cal-cell:hover:not(.out) .cal-date{color:var(--accent)}
 .cal-cell.today .cal-date{background:var(--accent);color:var(--accent-ink)}
-.cal-ev{font-size:10.8px;padding:3.5px 6px;border-radius:7px;background:color-mix(in srgb,var(--ev-color) 24%,var(--surface));border-left:2.5px solid var(--ev-color);gap:5px;font-weight:700}
-.cal-more{padding-left:5px;font-size:10px;color:var(--accent);font-weight:700}
+.cal-ev{font-size:11.2px;padding:4px 6px;border-radius:7px;background:color-mix(in srgb,var(--ev-color) 26%,var(--surface));border-left:2.5px solid var(--ev-color);gap:5px;font-weight:750;color:var(--ink);letter-spacing:.002em}
+.cal-more{padding-left:5px;font-size:10px;color:var(--accent);font-weight:750}
 .cal-legend{margin-top:16px;padding-top:14px}
 .legend-item{font-size:11.3px;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--surface-2) 65%,transparent)}
 .legend-item .cal-dot{width:8px;height:8px;border-radius:50%}
@@ -1120,6 +1120,11 @@ body[data-app-theme="ember"] .modal-root,body[data-app-theme="ember"] .toasts{--
 /* ---------- App: keep photo-blur only where wanted ---------- */
 .app.has-photo .card,.app.has-photo .today-hero,.app.has-photo .stat-card,.app.has-photo .week-col,.app.has-photo .trophy,.app.has-photo .vision-card{backdrop-filter:none;-webkit-backdrop-filter:none;background-color:color-mix(in srgb,var(--surface) 94%,transparent)}
 .app.has-photo .cal-card,.app.has-photo .modal{background-color:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* ---------- Calendar: darker, crisper text ---------- */
+.cal-ev span{font-weight:800;color:var(--ink)}
+.cal-more{font-weight:800}
+.cal-cell.today .cal-ev{background:color-mix(in srgb,var(--ev-color) 30%,var(--surface))}
 
 /* ---------- Google sync UI (restored) ---------- */
 .g-mark{width:18px;height:18px;flex:none;display:block}
