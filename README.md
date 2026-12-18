@@ -6,7 +6,10 @@ Inspired by the whole-life planning idea behind Softhour Planner and the Google 
 
 ## Open / deploy
 
-The `hourplanner/` folder is a complete static site ready for Netlify, Cloudflare Pages, GitHub Pages, Vercel or any HTTPS static host:
+**Live site: https://akashmagare.github.io/hourplanner/**
+**Source repo: https://github.com/AkashMagare/hourplanner**
+
+The `hourplanner/` folder is a complete static site ready for GitHub Pages, Netlify, Cloudflare Pages, Vercel or any HTTPS static host:
 
 ```
 hourplanner/
@@ -25,8 +28,9 @@ hourplanner/
 ```
 
 - **Local use:** double-click `index.html`. Everything works offline; Google Sign-In is disabled on `file://` and will explain that it needs `http://localhost` or `https://`.
-- **Deploy:** drag the `hourplanner` folder into Netlify (or your host). No build command is needed.
-- **Local server with Google Sign-In:** run `npx serve hourplanner` (or any static server) and open the localhost URL.
+- **Deploy (GitHub Pages — already set up):** push to `main` and the site rebuilds automatically at `https://akashmagare.github.io/hourplanner/`.
+- **Deploy elsewhere:** drag the `hourplanner` folder into Netlify (or your host). No build command is needed.
+- **Local server with Google Sign-In:** run `npx serve hourplanner` (or any static server) and open the localhost URL. Remember to also add `http://localhost:PORT` as an authorised JavaScript origin in the Google OAuth client.
 
 ## Google Sign-In + Drive sync
 
@@ -36,13 +40,27 @@ The planner uses the same Google Identity Services token client and Drive `drive
 591961645314-2m5saoavkt97hgkc4iebgmcus0asnrk7.apps.googleusercontent.com
 ```
 
+**Authorised JavaScript origins currently expected in that OAuth client:**
+
+```
+https://akashmagare.github.io
+```
+
+(plus whatever origins you already use, e.g. the old Akash’s Tasks domain and any `http://localhost:PORT` you develop on)
+
 - Click **Sign in with Google** in the sidebar, the top bar, or **Settings → Google Drive sync**.
 - The planner opens directly; sign-in is never a blocking screen. Once connected, changes save automatically to a private hidden Drive app folder file named **`hourplanner.json`** (debounced ~2 seconds), and a newer Drive copy is pulled when you press **Sync now** or return to the app.
 - **First-time migration:** if `hourplanner.json` does not exist yet in Drive, the first connection checks the same app folder for the old **`akash-tasks.json`** file. If found, its tasks and projects are converted and moved into Hourplanner, then uploaded as `hourplanner.json`.
 - If `hourplanner.json` exists and this device has fresh local edits, you get a simple choice: download Drive and replace this device, or keep this device and upload it.
 - **Settings → Google Drive sync** also gives you **Sync now**, **Upload this device**, **Download from Drive** and **Sign out**.
 - **To use a different OAuth client:** replace `GOOGLE_CLIENT_ID` in `index.html`, or define `window.HOURPLANNER_GOOGLE_CLIENT_ID = '…'` in a small script before the main script.
-- **OAuth setup:** in Google Cloud Console → APIs & Services → Credentials → your OAuth 2.0 Client ID, add your deployment origin (for example `https://your-site.netlify.app`) to **Authorized JavaScript origins**, and make sure the **Google Drive API** is enabled. The existing Akash’s Tasks client already has Drive API access; a new deployment domain just needs to be added as an allowed origin.
+- **OAuth setup:** open the OAuth 2.0 Client ID in Google Cloud Console (APIs & Services → Credentials), and under **Authorised JavaScript origins** make sure this origin is listed:
+
+  - `https://akashmagare.github.io` ← the live GitHub Pages site
+  - any `http://localhost:PORT` you develop on
+
+  Direct link to edit the client: `https://console.cloud.google.com/apis/credentials/oauthclient/591961645314-2m5saoavkt97hgkc4iebgmcus0asnrk7.apps.googleusercontent.com`
+  Also make sure the **Google Drive API** is enabled in that project. The existing client already has Drive API access; a new deployment domain just needs to be added as an allowed origin.
 
 ## Tasks moved from Akash’s Tasks
 
