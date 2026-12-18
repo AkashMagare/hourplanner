@@ -1047,6 +1047,81 @@ input[type="date"].input,input[type="time"].input{min-height:39px}
   .side-google{padding:8px 9px}
 }
 
+/* ═══════════════════════════════════════════════════════════
+   UI POLISH — calendar warmth, modal clarity, day rows
+   ═══════════════════════════════════════════════════════════ */
+
+/* ---------- Calendar: warmer, livelier ---------- */
+.cal-card{padding:22px 22px 18px;border-radius:24px}
+.cal-head{margin-bottom:16px}
+.cal-month{font-size:30px;display:flex;align-items:baseline;gap:10px}
+.cal-month small{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.01em}
+.cal-grid{gap:7px}
+.cal-dow{font-size:10.5px;padding:6px 0 8px;border-bottom:1px solid var(--line);margin-bottom:2px;color:var(--ink-2)}
+.cal-cell{min-height:112px;padding:8px 8px 6px;border-radius:14px;background:color-mix(in srgb,var(--surface) 88%,transparent);box-shadow:0 1px 2px rgba(20,30,24,.03);transition:border-color .16s,background .16s,box-shadow .16s,transform .16s}
+.cal-cell:hover{transform:translateY(-1px);box-shadow:0 8px 16px -12px rgba(20,30,24,.35)}
+.cal-cell.today{background:color-mix(in srgb,var(--accent) 9%,var(--surface));box-shadow:inset 0 0 0 1px var(--accent),0 8px 18px -14px color-mix(in srgb,var(--accent) 55%,transparent)}
+.cal-date{font-size:12.5px;width:24px;height:24px}
+.cal-cell:not(.out) .cal-date{color:var(--ink);font-weight:700}
+.cal-cell.today .cal-date{background:var(--accent);color:var(--accent-ink)}
+.cal-ev{font-size:10.8px;padding:3.5px 6px;border-radius:7px;background:color-mix(in srgb,var(--ev-color) 20%,var(--surface));border-left:2.5px solid var(--ev-color);gap:5px}
+.cal-more{padding-left:5px;font-size:10px}
+.cal-legend{margin-top:16px;padding-top:14px}
+.legend-item{font-size:11.3px;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--surface-2) 65%,transparent)}
+.legend-item .cal-dot{width:8px;height:8px;border-radius:50%}
+.cal-side .card{border-radius:22px}
+.agenda-item{padding:12px 0}
+.agenda-date{width:46px;border-radius:12px;padding:7px 0 5px}
+.agenda-date b{font-size:20px}
+.agenda-item:hover .agenda-date{background:color-mix(in srgb,var(--accent) 13%,var(--surface-2))}
+.snap-tile{border-radius:16px;transition:transform .18s,box-shadow .18s;box-shadow:0 1px 2px rgba(20,30,24,.03)}
+.snap-tile:hover{box-shadow:0 10px 18px -12px rgba(20,30,24,.3)}
+
+/* ---------- Modal: crisp panel, no blurred wash ---------- */
+.modal-backdrop{background:rgba(12,17,14,.46);backdrop-filter:none;-webkit-backdrop-filter:none;animation:fadeIn .18s ease}
+.modal{border-radius:26px;border-color:var(--line2);box-shadow:0 48px 96px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04);padding:26px 26px 24px}
+.modal-head{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.modal-head h3{font-size:29px}
+.modal.wide{width:min(700px,100%)}
+
+/* ---------- App: keep photo-blur only where wanted ---------- */
+.app.has-photo .card,.app.has-photo .today-hero,.app.has-photo .stat-card,.app.has-photo .week-col,.app.has-photo .trophy,.app.has-photo .vision-card{backdrop-filter:none;-webkit-backdrop-filter:none;background-color:color-mix(in srgb,var(--surface) 94%,transparent)}
+.app.has-photo .cal-card,.app.has-photo .modal{background-color:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* ---------- Google sync UI (restored) ---------- */
+.g-mark{width:18px;height:18px;flex:none;display:block}
+.side-google{display:flex;align-items:center;gap:9px;width:100%;padding:8px 10px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 52%,transparent);margin-bottom:6px;text-align:left;transition:background .2s,border-color .2s,transform .2s}
+.side-google:hover{background:color-mix(in srgb,var(--surface) 88%,transparent);border-color:var(--line2);transform:translateY(-1px)}
+.side-google .sg-ic{width:30px;height:30px;border-radius:10px;background:var(--surface);display:grid;place-items:center;flex:none;border:1px solid var(--line)}
+.side-google .sg-ic .g-mark{width:16px;height:16px}
+.side-google .sg-txt{flex:1;min-width:0}
+.side-google b{display:block;font-size:12.3px;font-weight:650;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-google small{display:block;font-size:10.3px;color:var(--muted);font-weight:550;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg-dot{width:8px;height:8px;border-radius:50%;background:var(--line2);flex:none}
+.side-google.on{border-color:color-mix(in srgb,#55906a 30%,var(--line))}
+.side-google.on .sg-dot{background:#55906a;box-shadow:0 0 0 3px color-mix(in srgb,#55906a 17%,transparent)}
+.side-google.warn{border-color:color-mix(in srgb,#c8863e 35%,var(--line))}
+.side-google.warn .sg-dot{background:#d19a43;box-shadow:0 0 0 3px color-mix(in srgb,#d19a43 17%,transparent)}
+.top-sync{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-size:12px;font-weight:650;white-space:nowrap;transition:transform .18s,border-color .18s,background .18s,color .18s}
+.top-sync:hover{transform:translateY(-1px);border-color:var(--line2);color:var(--ink)}
+.top-sync .ic{width:15px;height:15px}
+.top-sync .g-mark{width:14px;height:14px}
+.top-sync.on{color:#3f7f57;border-color:color-mix(in srgb,#55906a 32%,var(--line));background:color-mix(in srgb,#55906a 10%,var(--surface))}
+.top-sync.warn{color:#b57725;border-color:color-mix(in srgb,#c8863e 36%,var(--line));background:color-mix(in srgb,#c8863e 10%,var(--surface))}
+.app[data-theme="dusk"] .top-sync.on,.app[data-theme="ember"] .top-sync.on{color:#8fc39f}
+.app[data-theme="dusk"] .top-sync.warn,.app[data-theme="ember"] .top-sync.warn{color:#efb36c}
+.gc-row{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.gc-badge{width:42px;height:42px;border-radius:13px;background:var(--surface-2);display:grid;place-items:center;flex:none;border:1px solid var(--line)}
+.gc-badge .g-mark{width:22px;height:22px}
+.gc-status{flex:1;min-width:0}
+.gc-status b{display:block;font-size:13px;font-weight:650;line-height:1.3}
+.gc-status span{display:block;font-size:11.6px;color:var(--ink-2);margin-top:2px;line-height:1.45}
+.gc-dot{width:9px;height:9px;border-radius:50%;background:var(--line2);flex:none}
+.gc-dot.on{background:#55906a;box-shadow:0 0 0 4px color-mix(in srgb,#55906a 16%,transparent)}
+.gc-dot.warn{background:#d19a43;box-shadow:0 0 0 4px color-mix(in srgb,#d19a43 16%,transparent)}
+.sync-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:4px}
+.sync-note{font-size:11.5px;color:var(--muted);margin-top:11px;line-height:1.55}
+
 </style>
 </head>
 <body>
